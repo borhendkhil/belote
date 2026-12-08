@@ -10,7 +10,8 @@ bool sameTeam(int a, int b) => a % 2 == b % 2;
 
 int teamOf(int seat) => seat % 2;
 
-int nextSeat(int seat) => (seat + 1) % 4;
+/// Sens de jeu : de droite à gauche (anti-horaire à l'écran).
+int nextSeat(int seat) => (seat + 3) % 4;
 
 int partnerSeat(int seat) => (seat + 2) % 4;
 

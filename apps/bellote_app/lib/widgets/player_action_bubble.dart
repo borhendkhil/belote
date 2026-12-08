@@ -11,13 +11,17 @@ const actionBubbleDuration = Duration(milliseconds: 3200);
 /// par la pièce dorée du [LeadCoin].
 String? actionBubbleKey(String type) => switch (type) {
       'pass' => 'bubblePass',
+      'bid' => 'bid',
+      'capot' => 'capot',
+      'counter' => 'counter',
+      'surcounter' => 'surcounter',
       'belote' => 'bubbleBelote',
       'rebelote' => 'bubbleRebelote',
       _ => null,
     };
 
-/// Petite bulle de discussion affichée près d'un joueur après une action
-/// (passe, belote, rebelote). Chaque action a sa propre couleur et son icône.
+/// Bulle d'action affichée près d'un joueur (passe, enchère, belote, etc.).
+/// Plus grande et contrastée pour rester lisible pendant les enchères.
 class PlayerActionBubble extends StatelessWidget {
   const PlayerActionBubble({
     super.key,
@@ -34,6 +38,10 @@ class PlayerActionBubble extends StatelessWidget {
 
   static Color colorOf(String action) => switch (action) {
         'pass' => const Color(0xFF5C8178),
+        'bid' => const Color(0xFFF2D48A),
+        'capot' => const Color(0xFFFFC857),
+        'counter' => const Color(0xFFFF8A65),
+        'surcounter' => const Color(0xFFFF6E6E),
         'belote' => AppTheme.gold,
         'rebelote' => const Color(0xFF78D4C5),
         _ => AppTheme.muted,
@@ -45,6 +53,10 @@ class PlayerActionBubble extends StatelessWidget {
 
   IconData get _icon => switch (action) {
         'pass' => Icons.block,
+        'bid' => Icons.gavel,
+        'capot' => Icons.workspace_premium,
+        'counter' => Icons.close,
+        'surcounter' => Icons.bolt,
         'belote' => Icons.music_note,
         'rebelote' => Icons.auto_awesome,
         _ => Icons.chat_bubble_outline,
@@ -57,22 +69,22 @@ class PlayerActionBubble extends StatelessWidget {
       label: label,
       child: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: compact ? 7 : 9,
-          vertical: compact ? 4 : 5,
+          horizontal: compact ? 10 : 14,
+          vertical: compact ? 6 : 8,
         ),
         decoration: BoxDecoration(
           color: color,
           borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(12),
-            topRight: Radius.circular(12),
-            bottomRight: Radius.circular(3),
-            bottomLeft: Radius.circular(12),
+            topLeft: Radius.circular(14),
+            topRight: Radius.circular(14),
+            bottomRight: Radius.circular(4),
+            bottomLeft: Radius.circular(14),
           ),
-          border: Border.all(color: ink.withValues(alpha: 0.32)),
+          border: Border.all(color: ink.withValues(alpha: 0.28), width: 1.2),
           boxShadow: [
             BoxShadow(
-              color: color.withValues(alpha: 0.34),
-              blurRadius: 9,
+              color: color.withValues(alpha: 0.42),
+              blurRadius: 12,
               spreadRadius: 0.5,
             ),
           ],
@@ -80,14 +92,14 @@ class PlayerActionBubble extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(_icon, size: compact ? 11 : 13, color: ink),
-            SizedBox(width: compact ? 3 : 5),
+            Icon(_icon, size: compact ? 13 : 16, color: ink),
+            SizedBox(width: compact ? 5 : 7),
             Text(
               label,
               style: TextStyle(
                 color: ink,
-                fontSize: compact ? 9.5 : 11,
-                fontWeight: FontWeight.w800,
+                fontSize: compact ? 12 : 14,
+                fontWeight: FontWeight.w900,
                 letterSpacing: 0.1,
               ),
             ),

@@ -183,9 +183,28 @@ class _CardFace extends StatelessWidget {
             ),
           ),
           Center(
-            child: Text(
-              card.suit.symbol,
-              style: TextStyle(color: color, fontSize: width * 0.52, height: 1),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    color: color,
+                    fontSize: width * 0.42,
+                    fontWeight: FontWeight.w800,
+                    height: 0.95,
+                  ),
+                ),
+                SizedBox(height: width * 0.02),
+                Text(
+                  card.suit.symbol,
+                  style: TextStyle(
+                    color: color,
+                    fontSize: width * 0.38,
+                    height: 1,
+                  ),
+                ),
+              ],
             ),
           ),
           Positioned(

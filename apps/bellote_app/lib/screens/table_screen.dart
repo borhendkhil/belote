@@ -710,6 +710,27 @@ bool shouldShowLeadCoin(PlayerView view, int seat) =>
 
 /// Construit la bulle d'action éventuelle d'un siège à partir de l'événement
 /// reçu, sans jamais produire de bulle pour l'ouverture du pli.
+String _bidBubbleLabel(GameEvent event, L10n l10n) {
+  switch (event.type) {
+    case 'bid':
+      final amount = event.data['amount'];
+      final suitName = event.data['suit'] as String?;
+      final suit = suitName == null ? '' : ' ${Suit.fromName(suitName).symbol}';
+      return '$amount$suit';
+    case 'capot':
+      final suitName = event.data['suit'] as String?;
+      final suit = suitName == null ? '' : ' ${Suit.fromName(suitName).symbol}';
+      return '${l10n.t('capot')}$suit';
+    case 'counter':
+      return l10n.t('counter');
+    case 'surcounter':
+      return l10n.t('surcounter');
+    default:
+      final key = actionBubbleKey(event.type);
+      return key == null ? '' : l10n.t(key);
+  }
+}
+
 Widget? actionBubbleFor(
   GameEvent? event,
   L10n l10n,
@@ -721,7 +742,7 @@ Widget? actionBubbleFor(
   if (key == null) return null;
   return PlayerActionBubble(
     action: event.type,
-    label: l10n.t(key),
+    label: _bidBubbleLabel(event, l10n),
     seat: seat,
     compact: compact,
   );
